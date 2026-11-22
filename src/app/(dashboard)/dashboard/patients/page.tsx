@@ -4,13 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Gender } from "@/types/enums";
-import { usePatients } from "@/features/patients/hooks/usePatients";
+import {
+  usePatients,
+  useRestorePatient,
+} from "@/features/patients/hooks/usePatients";
 
 export default function PatientsPage() {
   const [search, setSearch] = useState("");
   const [gender, setGender] = useState("");
   const [includeDeleted, setIncludeDeleted] = useState(false);
   const [page, setPage] = useState(1);
+
+  const restorePatient = useRestorePatient();
 
   const { data, isPending, isError, error, refetch, isFetching } = usePatients({
     search: search.trim() || undefined,
@@ -19,6 +24,11 @@ export default function PatientsPage() {
     page,
     limit: 10,
   });
+
+  function handleRestore(patientId: string) {
+    if (!window.confirm("Restore this patient?")) return;
+    restorePatient.mutate(patientId);
+  }
 
   return (
     <main className="space-y-6 p-6">
@@ -75,6 +85,12 @@ export default function PatientsPage() {
           Include deleted
         </label>
       </div>
+
+      {restorePatient.isError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {restorePatient.error.message || "Failed to restore patient. Please try again."}
+        </div>
+      )}
 
       {isPending ? (
         <div className="rounded-xl border bg-white p-10 text-center text-slate-500">
@@ -133,12 +149,25 @@ export default function PatientsPage() {
                           )}
                         </td>
                         <td className="px-5 py-4">
-                          <Link
-                            href={`/dashboard/patients/${patient.id}`}
-                            className="font-medium text-blue-600 hover:underline"
-                          >
-                            View
-                          </Link>
+                          {patient.deletedAt ? (
+                            <button
+                              type="button"
+                              onClick={() => handleRestore(patient.id)}
+                              disabled={restorePatient.isPending}
+                              className="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {restorePatient.isPending
+                                ? "Restoring..."
+                                : "Restore"}
+                            </button>
+                          ) : (
+                            <Link
+                              href={`/dashboard/patients/${patient.id}`}
+                              className="font-medium text-blue-600 hover:underline"
+                            >
+                              View
+                            </Link>
+                          )}
                         </td>
                       </tr>
                     ))}
