@@ -9,6 +9,17 @@ export const API_ENDPOINTS = {
     CHANGE_PASSWORD: "/auth/change-password",
   },
 
+  DOCTORS: {
+    LIST: "/doctors",
+    DETAIL: (id: string) => `/doctors/${id}`,
+  },
+
+  PATIENTS: {
+    LIST: "/patients",
+    DETAIL: (id: string) => `/patients/${id}`,
+    RESTORE: (id: string) => `/patients/${id}/restore`,
+  },
+
   ADMIN: {
     AUTH: {
       LOGIN: "/admin/auth/login",

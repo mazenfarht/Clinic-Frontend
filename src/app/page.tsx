@@ -1,15 +1,23 @@
-export default function HomePage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50">
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">
-          Clinic Management System
-        </h1>
+"use client";
 
-        <p className="mt-2 text-sm text-slate-500">
-          Frontend application is running.
-        </p>
-      </div>
-    </main>
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+import { useAuth } from "@/hooks/useAuth";
+
+export default function HomePage() {
+  const router = useRouter();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    router.replace(isAuthenticated ? "/dashboard" : "/login");
+  }, [isAuthenticated, isLoading, router]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-primary" />
+    </div>
   );
 }
