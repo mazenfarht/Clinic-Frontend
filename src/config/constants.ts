@@ -1,0 +1,55 @@
+export const API_ENDPOINTS = {
+  HEALTH: "/health",
+
+  AUTH: {
+    LOGIN: "/auth/login",
+    REFRESH: "/auth/refresh",
+    LOGOUT: "/auth/logout",
+    ME: "/auth/me",
+    CHANGE_PASSWORD: "/auth/change-password",
+  },
+
+  ADMIN: {
+    AUTH: {
+      LOGIN: "/admin/auth/login",
+      ME: "/admin/auth/me",
+      LOGOUT: "/admin/auth/logout",
+      CHANGE_PASSWORD: "/admin/auth/change-password",
+    },
+  },
+} as const;
+
+export const STORAGE_KEYS = {
+  CLINIC_ACCESS_TOKEN: "clinic_access_token",
+  CLINIC_REFRESH_TOKEN: "clinic_refresh_token",
+  ADMIN_ACCESS_TOKEN: "admin_access_token",
+} as const;
+
+export const PAGINATION = {
+  DEFAULT_PAGE: 1,
+  DEFAULT_LIMIT: 10,
+  QUEUE_DEFAULT_LIMIT: 20,
+  MAX_LIMIT: 100,
+} as const;
+
+export const DATE_FORMAT = "YYYY-MM-DD";
+export const TIME_FORMAT = "HH:mm";
+
+export const PHONE_RULES = {
+  MIN_LENGTH: 7,
+  MAX_LENGTH: 20,
+  PATTERN: /^\+?[0-9\s\-().]+$/,
+} as const;
+
+export const PASSWORD_RULES = {
+  MIN_LENGTH: 8,
+  MAX_LENGTH: 72,
+  REQUIRE_UPPERCASE: true,
+  REQUIRE_LOWERCASE: true,
+  REQUIRE_NUMBER: true,
+  REQUIRE_SPECIAL: true,
+} as const;
+
+export const TOKEN_CONFIG = {
+  REFRESH_ENDPOINT: "/auth/refresh",
+} as const;
