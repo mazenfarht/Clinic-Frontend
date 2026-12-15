@@ -66,14 +66,10 @@ export default function EditPatientPage() {
         <p className="mt-1 text-sm text-slate-500">{patient.fullName}</p>
       </div>
 
-      {updatePatient.isError && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          {updatePatient.error.message || "Failed to update patient."}
-        </div>
-      )}
-
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <PatientForm
+          // Remount with fresh values whenever the stored record changes.
+          key={`${patient.id}-${patient.updatedAt}`}
           initialData={patient}
           isSubmitting={updatePatient.isPending}
           submitLabel="Save Changes"

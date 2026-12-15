@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -43,6 +43,7 @@ interface DashboardShellProps {
 
 export function DashboardShell({ children }: DashboardShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { user, logout } = useAuth();
 
   async function handleLogout() {
@@ -50,8 +51,13 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
     if (!confirmed) return;
 
-    await logout();
-    window.location.href = "/login";
+    try {
+      await logout();
+    } catch {
+      // The local session is cleared even when the server call fails.
+    }
+
+    router.replace("/login");
   }
 
   return (

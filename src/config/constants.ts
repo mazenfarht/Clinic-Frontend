@@ -1,6 +1,16 @@
 export const API_ENDPOINTS = {
   HEALTH: "/health",
 
+  APPOINTMENTS: {
+    LIST: "/appointments",
+    DETAIL: (id: string) => `/appointments/${id}`,
+
+    CONFIRM: (id: string) => `/appointments/${id}/confirm`,
+    CANCEL: (id: string) => `/appointments/${id}/cancel`,
+    COMPLETE: (id: string) => `/appointments/${id}/complete`,
+    NO_SHOW: (id: string) => `/appointments/${id}/no-show`,
+  },
+
   AUTH: {
     LOGIN: "/auth/login",
     REFRESH: "/auth/refresh",

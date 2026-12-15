@@ -51,7 +51,7 @@ export default function DoctorsPage() {
                 {doctors.map((doctor) => (
                   <tr key={doctor.id} className="hover:bg-slate-50">
                     <td className="px-5 py-4 font-medium text-slate-900">
-                      {doctor.fullName}
+                      {doctor.user.fullName}
                     </td>
                     <td className="px-5 py-4 text-slate-600">
                       {doctor.specialty || "Not specified"}

@@ -60,7 +60,9 @@ export default function LoginPage() {
       router.replace("/dashboard");
     } catch (err) {
       if (err instanceof ApiError) {
-        setError(err.message);
+        setError(
+          [err.message, ...err.errors.map((item) => item.message)].join("\n")
+        );
       } else if (err instanceof Error) {
         setError(err.message);
       } else {
@@ -103,7 +105,7 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 whitespace-pre-line"
             >
               {error}
             </div>

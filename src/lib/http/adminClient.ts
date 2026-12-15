@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { env } from "@/config/env";
 import { adminTokenStorage } from "@/lib/storage/adminTokenStorage";
-import { ApiError } from "@/lib/http/apiError";
+import { ApiError, toApiError } from "@/lib/http/apiError";
 
 export const adminClient = axios.create({
   baseURL: env.API_URL,
@@ -49,6 +49,6 @@ adminClient.interceptors.response.use(
       }
     }
 
-    return Promise.reject(error);
+    return Promise.reject(toApiError(error));
   }
 );

@@ -30,7 +30,7 @@ export default function NewPatientPage() {
           Add New Patient
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Enter the patient's information
+          Enter the patient&apos;s information
         </p>
       </div>
 

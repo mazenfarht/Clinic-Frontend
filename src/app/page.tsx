@@ -7,13 +7,14 @@ import { useAuth } from "@/hooks/useAuth";
 
 export default function HomePage() {
   const router = useRouter();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, sessionError } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
 
-    router.replace(isAuthenticated ? "/dashboard" : "/login");
-  }, [isAuthenticated, isLoading, router]);
+    // The dashboard guard offers a retry when the session could not be checked.
+    router.replace(isAuthenticated || sessionError ? "/dashboard" : "/login");
+  }, [isAuthenticated, isLoading, sessionError, router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center">

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import { env } from "@/config/env";
-import { ApiError } from "@/lib/http/apiError";
+import { ApiError, toApiError } from "@/lib/http/apiError";
 
 export const publicClient = axios.create({
   baseURL: env.API_URL,
@@ -29,5 +29,5 @@ publicClient.interceptors.response.use(
     return response;
   },
 
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(toApiError(error))
 );

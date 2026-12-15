@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useServerFormErrors } from "@/hooks/useServerFormErrors";
+import { getTodayInCairo } from "@/lib/utils/date";
 import { Gender } from "@/types/enums";
 
 import type {
@@ -22,30 +24,60 @@ export default function PatientForm({
   submitLabel,
   onSubmit,
 }: PatientFormProps) {
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [dateOfBirth, setDateOfBirth] = useState("");
-  const [gender, setGender] = useState<Gender>(Gender.MALE);
-  const [mrn, setMrn] = useState("");
-  const [address, setAddress] = useState("");
-  const [notes, setNotes] = useState("");
+  const [fullName, setFullName] = useState(initialData?.fullName ?? "");
+  const [phone, setPhone] = useState(initialData?.phone ?? "");
+  const [dateOfBirth, setDateOfBirth] = useState(
+    initialData?.dateOfBirth.slice(0, 10) ?? ""
+  );
+  const [gender, setGender] = useState<Gender>(
+    initialData?.gender ?? Gender.MALE
+  );
+  const [mrn, setMrn] = useState(initialData?.mrn ?? "");
+  const [address, setAddress] = useState(initialData?.address ?? "");
+  const [notes, setNotes] = useState(initialData?.notes ?? "");
   const [formError, setFormError] = useState("");
 
-  useEffect(() => {
-    if (!initialData) return;
+  const {
+    fieldErrors,
+    setErrorsFromApiError,
+    getFieldError,
+    clearFieldError,
+    clearAllErrors,
+  } = useServerFormErrors();
 
-    setFullName(initialData.fullName);
-    setPhone(initialData.phone);
-    setDateOfBirth(initialData.dateOfBirth.slice(0, 10));
-    setGender(initialData.gender);
-    setMrn(initialData.mrn);
-    setAddress(initialData.address ?? "");
-    setNotes(initialData.notes ?? "");
-  }, [initialData]);
+  const formFields = [
+    "fullName",
+    "phone",
+    "dateOfBirth",
+    "gender",
+    "address",
+    "notes",
+    ...(initialData ? [] : ["mrn"]),
+  ];
+
+  // Errors for fields this form does not show are listed at the top.
+  const otherErrors = Object.entries(fieldErrors).filter(
+    ([field]) => !formFields.includes(field)
+  );
+
+  const today = getTodayInCairo();
+
+  function renderFieldError(field: string) {
+    const message = getFieldError(field);
+
+    if (!message) return null;
+
+    return (
+      <span role="alert" className="mt-1 block text-xs text-red-600">
+        {message}
+      </span>
+    );
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError("");
+    clearAllErrors();
 
     if (fullName.trim().length < 2 || fullName.trim().length > 100) {
       setFormError("Full name must be between 2 and 100 characters.");
@@ -64,7 +96,7 @@ export default function PatientForm({
     if (
       !dateOfBirth ||
       dateOfBirth <= "1900-01-01" ||
-      dateOfBirth >= new Date().toLocaleDateString("en-CA")
+      dateOfBirth >= today
     ) {
       setFormError("Enter a valid date of birth in the past.");
       return;
@@ -98,9 +130,7 @@ export default function PatientForm({
         });
       }
     } catch (error) {
-      setFormError(
-        error instanceof Error ? error.message : "Something went wrong."
-      );
+      setFormError(setErrorsFromApiError(error));
     }
   }
 
@@ -114,6 +144,14 @@ export default function PatientForm({
       {formError && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           {formError}
+
+          {otherErrors.length > 0 && (
+            <ul className="mt-2 list-inside list-disc">
+              {otherErrors.map(([field, message]) => (
+                <li key={field}>{message}</li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -125,10 +163,15 @@ export default function PatientForm({
             minLength={2}
             maxLength={100}
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              clearFieldError("fullName");
+            }}
+            aria-invalid={Boolean(getFieldError("fullName"))}
             className={fieldClass}
             placeholder="Patient full name"
           />
+          {renderFieldError("fullName")}
         </label>
 
         <label className={labelClass}>
@@ -138,10 +181,15 @@ export default function PatientForm({
             minLength={7}
             maxLength={20}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              clearFieldError("phone");
+            }}
+            aria-invalid={Boolean(getFieldError("phone"))}
             className={fieldClass}
             placeholder="+201xxxxxxxxx"
           />
+          {renderFieldError("phone")}
         </label>
 
         <label className={labelClass}>
@@ -150,23 +198,33 @@ export default function PatientForm({
             required
             type="date"
             value={dateOfBirth}
-            max={new Date().toLocaleDateString("en-CA")}
-            onChange={(e) => setDateOfBirth(e.target.value)}
+            max={today}
+            onChange={(e) => {
+              setDateOfBirth(e.target.value);
+              clearFieldError("dateOfBirth");
+            }}
+            aria-invalid={Boolean(getFieldError("dateOfBirth"))}
             className={fieldClass}
           />
+          {renderFieldError("dateOfBirth")}
         </label>
 
         <label className={labelClass}>
           Gender *
           <select
             value={gender}
-            onChange={(e) => setGender(e.target.value as Gender)}
+            onChange={(e) => {
+              setGender(e.target.value as Gender);
+              clearFieldError("gender");
+            }}
+            aria-invalid={Boolean(getFieldError("gender"))}
             className={fieldClass}
           >
             <option value={Gender.MALE}>Male</option>
             <option value={Gender.FEMALE}>Female</option>
             <option value={Gender.OTHER}>Other</option>
           </select>
+          {renderFieldError("gender")}
         </label>
 
         {!initialData && (
@@ -175,10 +233,15 @@ export default function PatientForm({
             <input
               maxLength={100}
               value={mrn}
-              onChange={(e) => setMrn(e.target.value)}
+              onChange={(e) => {
+                setMrn(e.target.value);
+                clearFieldError("mrn");
+              }}
+              aria-invalid={Boolean(getFieldError("mrn"))}
               className={fieldClass}
               placeholder="Leave empty for automatic generation"
             />
+            {renderFieldError("mrn")}
           </label>
         )}
 
@@ -187,10 +250,15 @@ export default function PatientForm({
           <input
             maxLength={255}
             value={address}
-            onChange={(e) => setAddress(e.target.value)}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              clearFieldError("address");
+            }}
+            aria-invalid={Boolean(getFieldError("address"))}
             className={fieldClass}
             placeholder="Patient address"
           />
+          {renderFieldError("address")}
         </label>
       </div>
 
@@ -200,10 +268,15 @@ export default function PatientForm({
           maxLength={1000}
           rows={4}
           value={notes}
-          onChange={(e) => setNotes(e.target.value)}
+          onChange={(e) => {
+            setNotes(e.target.value);
+            clearFieldError("notes");
+          }}
+          aria-invalid={Boolean(getFieldError("notes"))}
           className={fieldClass}
           placeholder="Additional notes..."
         />
+        {renderFieldError("notes")}
       </label>
 
       <div className="flex justify-end">

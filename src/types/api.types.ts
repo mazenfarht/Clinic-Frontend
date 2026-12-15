@@ -52,4 +52,4 @@ export interface ApiHealthData {
   environment: string;
 }
 
-export interface ApiHealthResponse extends ApiSuccess<ApiHealthData> {}
+export type ApiHealthResponse = ApiSuccess<ApiHealthData>;
