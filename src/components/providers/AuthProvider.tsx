@@ -70,6 +70,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const handleLogout = useCallback(
     async (allDevices = false) => {
+      let loggedOut = false;
+
       try {
         // Renews an expired access token first, so that the refresh token we
         // send below is the current one.
@@ -85,8 +87,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
             });
           }
         });
+
+        loggedOut = true;
       } finally {
-        discardSession();
+        // If "all devices" fails, keep the session so the user can try again;
+        // signing out locally would hide that other sessions are still active.
+        if (loggedOut || !allDevices) {
+          discardSession();
+        }
       }
     },
     [discardSession]

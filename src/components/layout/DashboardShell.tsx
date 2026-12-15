@@ -4,9 +4,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { canAccess, type AccessRule } from "@/components/auth/RoleGuard";
 import { useAuth } from "@/hooks/useAuth";
 
-const navigation = [
+// List a link only once its page exists. Add `roles` or `clinicAdminOnly` to
+// limit who sees it, and wrap the page itself in RoleGuard with the same rule.
+const navigation: (AccessRule & { label: string; href: string })[] = [
   {
     label: "Dashboard",
     href: "/dashboard",
@@ -24,16 +27,8 @@ const navigation = [
     href: "/dashboard/appointments",
   },
   {
-    label: "Queue",
-    href: "/dashboard/queue",
-  },
-  {
-    label: "Visits",
-    href: "/dashboard/visits",
-  },
-  {
-    label: "Settings",
-    href: "/dashboard/settings",
+    label: "Account",
+    href: "/dashboard/account",
   },
 ];
 
@@ -74,7 +69,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
         </div>
 
         <nav className="flex gap-1 overflow-x-auto p-3 md:flex-col">
-          {navigation.map((item) => {
+          {navigation.filter((item) => canAccess(user, item)).map((item) => {
             const isActive =
               pathname === item.href ||
               (item.href !== "/dashboard" &&

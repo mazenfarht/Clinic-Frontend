@@ -1,12 +1,11 @@
 "use client";
 
-import { useAppointmentAction } from "../hooks/useAppointments";
-import {
-  getAvailableAppointmentActions,
-  APPOINTMENT_ACTION_LABELS,
-} from "../utils/statusTransitions";
-
 import type { Appointment } from "../types/appointments.types";
+import { useAppointmentAction } from "../appointments/hooks/useAppointments";
+import {
+  APPOINTMENT_ACTION_LABELS,
+  getAvailableAppointmentActions,
+} from "../appointments/utils/statusTransitions";
 
 interface AppointmentActionsProps {
   appointment: Appointment;

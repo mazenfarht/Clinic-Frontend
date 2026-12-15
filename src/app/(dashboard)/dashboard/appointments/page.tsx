@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDoctors } from "@/features/doctors/hooks/useDoctors";
 import { useAppointments } from "@/features/appointments/hooks/useAppointments";
 
-import AppointmentTable from "@/features/appointments/components/AppointmentTable";
+import AppointmentTable from "@/features/components/AppointmentTable";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { ApiErrorAlert } from "@/components/ui/ApiErrorAlert";
 
