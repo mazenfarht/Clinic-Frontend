@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import { useAppointment } from "@/features/appointments/hooks/useAppointments";
-import AppointmentActions from "@/features/appointments/components/AppointmentActions";
-import AppointmentStatusBadge from "@/features/appointments/components/AppointmentStatusBadge";
+import AppointmentActions from "@/features/components/AppointmentActions";
+import AppointmentStatusBadge from "@/features/components/AppointmentStatusBadge";
 import { getAvailableAppointmentActions } from "@/features/appointments/utils/statusTransitions";
 
 import { LoadingState } from "@/components/ui/LoadingState";

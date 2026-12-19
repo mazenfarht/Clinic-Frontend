@@ -11,6 +11,8 @@ export const API_ENDPOINTS = {
     NO_SHOW: (id: string) => `/appointments/${id}/no-show`,
   },
 
+  CLINIC_SETTINGS: "/clinic-settings",
+
   AUTH: {
     LOGIN: "/auth/login",
     REFRESH: "/auth/refresh",
@@ -69,6 +71,24 @@ export const PASSWORD_RULES = {
   REQUIRE_LOWERCASE: true,
   REQUIRE_NUMBER: true,
   REQUIRE_SPECIAL: true,
+} as const;
+
+// Limits enforced by PATCH /clinic-settings.
+export const CLINIC_SETTINGS_RULES = {
+  NAME: { MIN: 2, MAX: 100 },
+  EMAIL_MAX_LENGTH: 100,
+  ADDRESS_MAX_LENGTH: 255,
+  MAX_PATIENTS_PER_DAY: { MIN: 1, MAX: 1000 },
+  APPOINTMENT_DURATION: { MIN: 5, MAX: 480 },
+  GRACE_PERIOD: { MIN: 1, MAX: 120 },
+  DELAY_THRESHOLD: { MIN: 1, MAX: 240 },
+} as const;
+
+// Limits enforced by PATCH /doctors/:id.
+export const DOCTOR_PROFILE_RULES = {
+  SPECIALTY: { MIN: 2, MAX: 100 },
+  BIO_MAX_LENGTH: 1000,
+  APPOINTMENT_DURATION: { MIN: 5, MAX: 240 },
 } as const;
 
 export const TOKEN_CONFIG = {

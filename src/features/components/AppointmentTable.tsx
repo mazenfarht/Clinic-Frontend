@@ -3,7 +3,7 @@ import Link from "next/link";
 import AppointmentActions from "./AppointmentActions";
 import AppointmentStatusBadge from "./AppointmentStatusBadge";
 
-import type { Appointment } from "../types/appointments.types";
+import type { Appointment } from "../appointments/types/appointments.types";
 
 interface AppointmentTableProps {
   appointments: Appointment[];

@@ -125,7 +125,7 @@ export default function AppointmentsPage() {
             <option value="">All doctors</option>
             {doctors?.map((doctor) => (
               <option key={doctor.id} value={doctor.id}>
-                {doctor.fullName}
+                {doctor.user.fullName}
               </option>
             ))}
           </select>

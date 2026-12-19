@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 
-import { AppointmentForm } from "@/features/appointments/components/AppointmentForm";
+import AppointmentForm from "@/features/components/AppointmentForm";
 
 import {
   useAppointment,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import AppointmentForm from "@/features/appointments/components/AppointmentForm";
+import AppointmentForm from "@/features/components/AppointmentForm";
 import { useCreateAppointment } from "@/features/appointments/hooks/useAppointments";
 
 import type { CreateAppointmentInput } from "@/features/appointments/types/appointments.types";

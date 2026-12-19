@@ -1,6 +1,6 @@
 "use client";
 
-import type { Appointment } from "../types/appointments.types";
+import type { Appointment } from "../appointments/types/appointments.types";
 import { useAppointmentAction } from "../appointments/hooks/useAppointments";
 import {
   APPOINTMENT_ACTION_LABELS,

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { canAccess, type AccessRule } from "@/components/auth/RoleGuard";
 import { useAuth } from "@/hooks/useAuth";
+import { Role } from "@/types/enums";
 
 // List a link only once its page exists. Add `roles` or `clinicAdminOnly` to
 // limit who sees it, and wrap the page itself in RoleGuard with the same rule.
@@ -25,6 +26,11 @@ const navigation: (AccessRule & { label: string; href: string })[] = [
   {
     label: "Appointments",
     href: "/dashboard/appointments",
+  },
+  {
+    label: "Settings",
+    href: "/dashboard/settings",
+    roles: [Role.DOCTOR],
   },
   {
     label: "Account",

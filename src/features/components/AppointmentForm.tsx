@@ -11,7 +11,7 @@ import type {
   Appointment,
   CreateAppointmentInput,
   UpdateAppointmentInput,
-} from "../types/appointments.types";
+} from "../appointments/types/appointments.types";
 
 interface AppointmentFormProps {
   initialData?: Appointment;
@@ -47,6 +47,8 @@ export default function AppointmentForm({
 
   useEffect(() => {
     if (initialData) {
+      // Copies the loaded appointment into the form; Phase 5 rebuilds this form.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPatientId(initialData.patientId);
       setDoctorId(initialData.doctorId ?? "");
       setAppointmentDate(initialData.appointmentDate.slice(0, 10));
